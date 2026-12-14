@@ -1,0 +1,16 @@
+services:
+  purplelab:
+    build: .
+    container_name: purplelab-soc
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PURPLELAB_DB=/app/data/purplelab.db
+      - PURPLELAB_ALLOWED_HOSTS=127.0.0.1,localhost
+      # Set strong secrets in .env before running in production
+      - PURPLELAB_ADMIN_TOKEN=${PURPLELAB_ADMIN_TOKEN:-}
+      - PURPLELAB_ANALYST_TOKEN=${PURPLELAB_ANALYST_TOKEN:-}
+      - PURPLELAB_AGENT_TOKEN=${PURPLELAB_AGENT_TOKEN:-}
+    restart: unless-stopped
